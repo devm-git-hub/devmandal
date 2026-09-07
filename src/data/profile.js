@@ -25,7 +25,7 @@ export const profile = {
 // TODO: These are real, editable stats — not fabricated. Update the
 // numbers as they change. Set a stat to null to hide it.
 export const stats = [
-  { label: "Projects Built", value: 3 },
+  { label: "Projects Built", value: 13 },
   { label: "Technologies", value: 15 },
   { label: "GitHub Repos", value: null }, // TODO: fill in your repo count
   { label: "Certifications", value: null }, // TODO: fill in once you add certs

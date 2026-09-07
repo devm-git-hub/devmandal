@@ -100,9 +100,11 @@ const GithubSection = () => {
                   <h3 className="font-semibold truncate">{repo.name}</h3>
                   <FiExternalLink size={14} className="text-white/30 shrink-0" />
                 </div>
-                <p className="text-sm text-white/50 mt-2 line-clamp-2">
-                  {repo.description || "No description provided."}
-                </p>
+                {repo.description && (
+  <p className="text-sm text-white/50 mt-2 line-clamp-2">
+    {repo.description}
+  </p>
+)}
                 <div className="flex items-center gap-4 mt-4 text-xs text-white/40">
                   {repo.language && <span>{repo.language}</span>}
                   <span className="flex items-center gap-1">
