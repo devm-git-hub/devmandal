@@ -1,58 +1,52 @@
 import React from "react";
 import { MdOutlineEmail } from "react-icons/md";
-import { CiLinkedin } from "react-icons/ci";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { profile } from "../data/profile";
+
+const year = new Date().getFullYear();
 
 const Footer = () => {
   return (
-    <div
-      id="Footer"
-      className="flex flex-col md:flex-row justify-between items-center bg-[#171d32] text-white px-6 md:px-16 py-10 gap-8"
-    >
-      {/* Left Section */}
-      <div>
-        <h1 className="text-3xl md:text-5xl font-bold">Contact</h1>
-        <p className="text-sm md:text-lg text-gray-300 mt-2">
-          Feel free to reach out!
-        </p>
+    <footer className="border-t border-white/10 px-6 md:px-20 py-10 text-white">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="text-center md:text-left">
+          <p className="font-bold text-lg">{profile.name}</p>
+          <p className="text-sm text-white/50">{profile.role}</p>
+        </div>
+
+        <div className="flex items-center gap-5 text-white/50">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="hover:text-white transition-colors"
+          >
+            <FaGithub size={20} />
+          </a>
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="hover:text-white transition-colors"
+          >
+            <FaLinkedin size={20} />
+          </a>
+          <a
+            href={`mailto:${profile.links.email}`}
+            aria-label="Email"
+            className="hover:text-white transition-colors"
+          >
+            <MdOutlineEmail size={20} />
+          </a>
+        </div>
       </div>
 
-      {/* Right Section */}
-      <ul className="text-sm md:text-lg space-y-3">
-        
-        {/* Email */}
-        <li className="flex items-center gap-2 hover:text-blue-400 transition">
-          <MdOutlineEmail size={22} />
-          <a href="mailto:devm.jobs@gmail.com">
-            devm.jobs@gmail.com
-          </a>
-        </li>
-
-        {/* LinkedIn */}
-        <li className="flex items-center gap-2 hover:text-blue-400 transition">
-          <CiLinkedin size={22} />
-          <a
-            href="https://www.linkedin.com/in/dev-mandal-1a3a46288/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            linkedin.com/in/dev-mandal-1a3a46288/
-          </a>
-        </li>
-
-        {/* GitHub */}
-        <li className="flex items-center gap-2 hover:text-blue-400 transition">
-          <FaGithub size={22} />
-          <a
-            href="https://github.com/devm-git-hub"
-            target="_blank"
-            rel="noreferrer"
-          >
-            github.com/devm-git-hub
-          </a>
-        </li>
-      </ul>
-    </div>
+      <p className="text-center text-xs text-white/30 mt-8">
+        © {year} {profile.name}. All rights reserved.
+      </p>
+    </footer>
   );
 };
 

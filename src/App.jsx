@@ -1,18 +1,26 @@
 import Navbar from "./Components/Navbar";
 import Home from "./Home/Home";
 import About from "./Components/About";
-import Experience from "./Components/Experience";
-import Projects from "./Components/Projects"; // ✅ correct
+import Skills from "./Components/Skills";
+import Projects from "./Components/Projects";
+import Journey from "./Components/Journey";
+import Certifications from "./Components/Certifications";
+import GithubSection from "./Components/GithubSection";
+import Contact from "./Components/Contact";
 import Footer from "./Components/Footer";
 
 function App() {
   return (
-    <div className="bg-[#171d32] min-h-screen w-full">
+    <div className="bg-[#0b0e1a] min-h-screen w-full overflow-x-hidden">
       <Navbar />
       <Home />
       <About />
-      <Experience />
+      <Skills />
       <Projects />
+      <Journey />
+      <Certifications />
+      <GithubSection />
+      <Contact />
       <Footer />
     </div>
   );
